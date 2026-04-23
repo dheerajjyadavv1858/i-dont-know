@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Cinzel", serif;
+
+  --color-brand-navy: #0A1D3F;
+  --color-brand-gold: #D4AF77;
+  --color-brand-cream: #F8F4ED;
+  --color-brand-charcoal: #1F1F1F;
+
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-cream text-brand-charcoal font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-medium;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.text-gold-gradient {
+  background: linear-gradient(to right, #D4AF77, #B08D57);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-line {
+  @apply h-[1px] bg-brand-gold/40;
+}
+
+.glass-nav {
+  @apply bg-brand-navy/80 backdrop-blur-md;
+}
